@@ -95,7 +95,9 @@ body::before {
         radial-gradient(55% 50% at 15% 95%, rgba(240, 222, 180, .5), transparent 70%),
         linear-gradient(160deg, #f8f1e8 0%, #f3e7dc 50%, #f6eee2 100%);
 }
-#leaves { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* The leaf heap sits at the end of the page (static/js/leaves.js), with room below the last lines */
+body.leafy { position: relative; }
+body.leafy:not(:has(.login-page))::after { content: ""; display: block; height: 4.5rem; }
 
 a { color: var(--maroon); text-decoration: none; }
 a:hover { color: var(--text); }

@@ -6,7 +6,6 @@ import { AuthProvider, useAuth } from './auth';
 import { FeedbackProvider } from './ui/feedback';
 import Island from './ui/Island';
 import { BriefProvider } from './ui/SubjectBrief';
-import Leaves, { leavesWanted } from './ui/Leaves';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
@@ -14,7 +13,7 @@ import FirstPassword from './pages/FirstPassword';
 import Notices from './pages/Notices';
 import AdminStudents from './pages/AdminStudents';
 import { Attendance, Registration, Results, Timetable } from './pages/Student';
-import { DEMO } from './api';
+import { ASSET, DEMO } from './api';
 import './app.css';
 
 const Router = DEMO ? HashRouter : BrowserRouter;   // the static preview can't rewrite deep links, so it uses #/ routes
@@ -34,7 +33,7 @@ function Page() {
   );
 }
 
-/** Signed-in frame: the island on top, the page below. Leaves fall on the dashboard (toggle in the island). */
+/** Signed-in frame: the island on top, the page below. */
 function Shell() {
   const { me } = useAuth();
   if (me === undefined) return <div className="loading" aria-busy="true" />;
@@ -43,7 +42,6 @@ function Shell() {
 
   return (
     <BriefProvider>
-      {leavesWanted() && <Leaves />}
       <Island />
       <Page />
     </BriefProvider>
@@ -54,6 +52,11 @@ function Only({ role, children }: { role: string; children: JSX.Element }) {
   const { me } = useAuth();
   return me?.role === role ? children : <Navigate to="/" replace />;
 }
+
+// Falling leaves: one script shared with the server-rendered pages, loaded once for the whole app.
+const leaves = document.createElement('script');
+leaves.src = ASSET + 'js/leaves.js';
+document.body.appendChild(leaves);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

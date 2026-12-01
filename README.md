@@ -31,7 +31,7 @@ To start again from scratch, stop the app and delete the `data/` folder.
 
 ## Frontend
 
-The interface is a **React + TypeScript** app (Vite, React Router, Framer Motion, Lucide icons, react-snowfall for the falling leaves) in `frontend/`. It talks to the Spring Boot backend through JSON endpoints under `/api`. The design is frosted glass in the GMU maroon and gold, with a floating "island" bar.
+The interface is a **React + TypeScript** app (Vite, React Router, Framer Motion, Lucide icons) in `frontend/`. It talks to the Spring Boot backend through JSON endpoints under `/api`. The design is frosted glass in the GMU maroon and gold, with a floating "island" bar. Leaves fall, slowly heap up at the end of each page and blow away from the pointer on every page (`static/js/leaves.js`).
 
 Pages already in React: sign-in, home, profile and password, notices, the student pages, and the admin Students page. The other pages (faculty, admin courses/faculty/timetable, events, resources) are still server-rendered with Thymeleaf and share the same stylesheet; they move over next.
 

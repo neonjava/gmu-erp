@@ -3,7 +3,6 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError, ASSET, DEMO as PREVIEW } from '../api';
 import { useAuth } from '../auth';
 import { clearCache, prefetch } from '../hooks';
-import Leaves, { leavesWanted } from '../ui/Leaves';
 
 const DEMO = [
   { label: 'Student', user: 'U25CS001', pass: 'student123' },
@@ -55,7 +54,6 @@ export default function Login() {
 
   return (
     <div className="login-page">
-      {leavesWanted() && <Leaves />}
       <div className="login-island" aria-hidden="true"><img className="logo" src={ASSET + 'img/gmu-logo.png'} alt="" width="40" height="40" /><span>GM University</span></div>
       <main className="login-box glass-window">
         <div className="window-body">
