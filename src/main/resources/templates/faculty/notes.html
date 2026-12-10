@@ -3,53 +3,112 @@
 <head th:replace="~{fragments/layout :: head('Notes')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
-<main class="container">
+<main class="container notes-page">
     <div th:replace="~{fragments/layout :: flash}"></div>
     <div class="page-head">
         <div>
-            <h1 th:text="'Notes · ' + ${course.code}"></h1>
-            <div class="muted" th:text="${course.name} + '. Students registered in this course can read these as PDFs.'"></div>
+            <h1>Notes</h1>
+            <div class="muted" th:text="${course.code} + ' · ' + ${course.name}"></div>
         </div>
         <a class="btn" th:href="@{/faculty/courses}">Back to courses</a>
     </div>
 
-    <form method="post" enctype="multipart/form-data" th:action="@{/faculty/courses/{id}/notes(id=${course.id})}">
-        <div class="form-grid">
-            <div><label for="title">Title (optional)</label><input id="title" name="title" maxlength="200" placeholder="e.g. Unit 1: Classes and objects"></div>
-            <div><label for="file">PDF file</label><input id="file" type="file" name="file" accept="application/pdf,.pdf" required></div>
+    <section class="upload-card">
+        <div class="upload-head">
+            <h2>Upload notes</h2>
+            <span class="muted small" th:text="'Students registered in this course can read them as PDFs. Up to ' + ${maxMb} + ' MB each.'"></span>
         </div>
-        <div class="muted small" th:text="'PDF only, up to ' + ${maxMb} + ' MB.'" style="margin-top:6px"></div>
-        <div class="form-actions"><button class="primary" type="submit">Upload notes</button></div>
-        <div class="flash error" id="too-big" role="alert" hidden th:text="'That file is larger than ' + ${maxMb} + ' MB'"></div>
-    </form>
+        <form id="upload" method="post" enctype="multipart/form-data" th:action="@{/faculty/courses/{id}/notes(id=${course.id})}">
+            <label class="drop" id="drop" for="file">
+                <input id="file" type="file" name="file" accept="application/pdf,.pdf" required>
+                <svg class="drop-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5 4.75 4.75 0 0 1 17.5 18H7Z"/><path d="M12 16v-6m0 0-2.5 2.5M12 10l2.5 2.5"/></svg>
+                <span class="drop-text" id="drop-text"><b>Drop a PDF here</b> or click to choose one</span>
+                <span class="drop-file" id="drop-file" hidden>
+                    <svg class="pdf-badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+                    <span><b id="file-name"></b><small id="file-size"></small></span>
+                    <button type="button" class="small" id="clear">Remove</button>
+                </span>
+            </label>
+            <div class="upload-row">
+                <div class="grow">
+                    <label for="title">Title <span class="muted">(optional, the file name is used if empty)</span></label>
+                    <input id="title" name="title" maxlength="200" placeholder="e.g. Unit 1: Classes and objects">
+                </div>
+                <button class="primary" id="send" type="submit" disabled>Upload</button>
+            </div>
+            <div class="upload-error" id="too-big" role="alert" hidden th:text="'That file is larger than ' + ${maxMb} + ' MB. Choose a smaller one.'"></div>
+            <div class="upload-error" id="not-pdf" role="alert" hidden>Only PDF files can be uploaded.</div>
+        </form>
+    </section>
 
-    <h2>Uploaded notes</h2>
-    <div th:if="${#lists.isEmpty(notes)}" class="muted">Nothing uploaded yet.</div>
-    <div class="table-wrap" th:unless="${#lists.isEmpty(notes)}">
-        <table>
-            <tr><th>Title</th><th>File</th><th class="num">Size</th><th>Uploaded</th><th></th></tr>
-            <tr th:each="n : ${notes}">
-                <td th:text="${n.title}"></td>
-                <td th:text="${n.fileName}"></td>
-                <td class="num" th:text="${n.size >= 1048576} ? ${#numbers.formatDecimal(n.size / 1048576.0, 1, 1)} + ' MB' : (${n.size / 1024 + 1} + ' KB')"></td>
-                <td th:text="${#temporals.format(n.uploadedAt, 'dd MMM yyyy, HH:mm')}"></td>
-                <td class="toolbar">
-                    <a class="btn small" target="_blank" rel="noopener" th:href="@{/faculty/notes/{id}/file(id=${n.id})}">Open</a>
-                    <form class="inline" method="post" th:action="@{/faculty/notes/{id}/delete(id=${n.id})}" data-confirm="Delete these notes? Students will no longer see them.">
-                        <button class="link-btn" type="submit">delete</button>
-                    </form>
-                </td>
-            </tr>
-        </table>
+    <div class="list-head">
+        <h2>Uploaded notes</h2>
+        <span class="muted small" th:text="${#lists.size(notes)} + (${#lists.size(notes) == 1} ? ' file' : ' files')"></span>
     </div>
+
+    <div class="notes-empty" th:if="${#lists.isEmpty(notes)}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>
+        <b>Nothing uploaded yet</b>
+        <span class="muted">Your first PDF will show up here, and students will see it in their Notes tab.</span>
+    </div>
+
+    <ul class="note-list" th:unless="${#lists.isEmpty(notes)}">
+        <li th:each="n : ${notes}">
+            <svg class="pdf-badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+            <div class="note-main">
+                <b th:text="${n.title}"></b>
+                <small>
+                    <span th:text="${n.fileName}"></span> ·
+                    <span th:text="${n.size >= 1048576} ? ${#numbers.formatDecimal(n.size / 1048576.0, 1, 1)} + ' MB' : (${n.size / 1024 + 1} + ' KB')"></span> ·
+                    <span th:text="${#temporals.format(n.uploadedAt, 'dd MMM yyyy, HH:mm')}"></span>
+                </small>
+            </div>
+            <div class="note-actions">
+                <a class="btn small primary" target="_blank" rel="noopener" th:href="@{/faculty/notes/{id}/file(id=${n.id})}">Open</a>
+                <form class="inline" method="post" th:action="@{/faculty/notes/{id}/delete(id=${n.id})}" data-confirm="Delete these notes? Students will no longer see them.">
+                    <button class="small danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </li>
+    </ul>
 </main>
 <script th:inline="javascript">
-    // Say so straight away instead of uploading a file the server will refuse.
-    document.getElementById('file').addEventListener('change', function () {
-        var big = this.files[0] && this.files[0].size > [[${maxMb}]] * 1024 * 1024;
-        document.getElementById('too-big').hidden = !big;
-        if (big) this.value = '';
-    });
+    (function () {
+        var max = [[${maxMb}]] * 1024 * 1024;
+        var file = document.getElementById('file'), drop = document.getElementById('drop'), send = document.getElementById('send');
+        var title = document.getElementById('title');
+        var big = document.getElementById('too-big'), bad = document.getElementById('not-pdf');
+        function size(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+        function show() {
+            var f = file.files[0];
+            document.getElementById('drop-text').hidden = !!f;
+            document.getElementById('drop-file').hidden = !f;
+            drop.classList.toggle('has-file', !!f);
+            send.disabled = !f;
+            if (f) {
+                document.getElementById('file-name').textContent = f.name;
+                document.getElementById('file-size').textContent = size(f.size);
+                if (!title.value) title.placeholder = f.name.replace(/\.pdf$/i, '');
+            }
+        }
+        function pick(f) {
+            big.hidden = bad.hidden = true;
+            if (f && !/\.pdf$/i.test(f.name)) { bad.hidden = false; file.value = ''; }
+            else if (f && f.size > max) { big.hidden = false; file.value = ''; }
+            show();
+        }
+        file.addEventListener('change', function () { pick(file.files[0]); });
+        document.getElementById('clear').addEventListener('click', function (e) { e.preventDefault(); file.value = ''; big.hidden = bad.hidden = true; show(); });
+        ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+        ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+        drop.addEventListener('drop', function (e) {
+            var f = e.dataTransfer.files[0];
+            if (!f) return;
+            var dt = new DataTransfer(); dt.items.add(f); file.files = dt.files;
+            pick(f);
+        });
+        document.getElementById('upload').addEventListener('submit', function () { send.disabled = true; send.textContent = 'Uploading…'; });
+    })();
 </script>
 </body>
 </html>

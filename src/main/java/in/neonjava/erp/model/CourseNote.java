@@ -27,8 +27,9 @@ public class CourseNote {
 
     private LocalDateTime uploadedAt = LocalDateTime.now();
 
+    /** Up to 10 MB. The explicit length makes MySQL use MEDIUMBLOB (16 MB); without it the column is far too small. */
     @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, length = 16_000_000)
     private byte[] data;
 
     public Long getId() { return id; }
