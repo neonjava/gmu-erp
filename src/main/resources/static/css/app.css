@@ -723,3 +723,8 @@ input[type=checkbox] { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Quiz form: each question sits in its own soft box. */
+.qgroup { border: 1px solid rgba(160, 125, 100, .22); border-radius: 1rem; padding: .6rem 1.1rem 1rem; margin: .8rem 0; background: rgba(255, 255, 255, .45); }
+.qgroup legend { padding: 0 .5rem; color: var(--maroon); font-weight: 650; font-size: .92rem; }
+button.danger { background: linear-gradient(180deg, #f6dcd7, #edc4bd); color: #8f4a44; border-color: rgba(176, 96, 90, .35); }

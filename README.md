@@ -80,6 +80,9 @@ docker run -p 8080:8080 gmu-erp        # then open http://localhost:8080
 - See their courses and weekly timetable.
 - Mark attendance for any past date: all students start as present and you untick the absentees. Editing a day that was already taken updates it.
 - Enter CIE 1, CIE 2 and SEE marks. Values are validated, and if any value is wrong nothing is saved.
+- **Notes:** upload PDF notes for a course (up to 10 MB; the file must really be a PDF, not just named .pdf), open them and delete them.
+- **Quizzes:** create a 20-question quiz for a course: 5 multiple choice, 5 fill in the blank, 5 match the following and 5 one-mark questions. See each student's score and the answer key.
+- **Seminar halls:** the *Book a seminar hall* button on My Courses opens the halls in Resources; halls can be booked by faculty and admin only.
 
 **Student**
 - Dashboard showing overall attendance %, number of courses with a shortage, and SGPA so far.
@@ -87,6 +90,8 @@ docker run -p 8080:8080 gmu-erp        # then open http://localhost:8080
 - Weekly timetable.
 - Results: CIE, SEE, total, grade and SGPA.
 - Register for or drop courses offered for their semester.
+- **Notes:** read the PDFs faculty uploaded, in the page or in a new tab, for registered courses only.
+- **Quizzes:** take each quiz once. Marking is immediate (1 mark each, out of 20) and the correct answers are shown afterwards. Fill-in and one-mark answers ignore capitals and extra spaces, and the faculty can accept several answers with `a|b`.
 
 **Events portal (everyone)**
 - Admin and faculty create events with a category, venue, date, time and seat limit (0 means no limit).

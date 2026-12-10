@@ -13,6 +13,7 @@ import FirstPassword from './pages/FirstPassword';
 import Notices from './pages/Notices';
 import AdminStudents from './pages/AdminStudents';
 import { Attendance, Registration, Results, Timetable } from './pages/Student';
+import { Notes, QuizPlay, Quizzes } from './pages/Learning';
 import { ASSET, DEMO } from './api';
 import './app.css';
 
@@ -73,6 +74,9 @@ createRoot(document.getElementById('root')!).render(
               <Route path="student/results" element={<Only role="STUDENT"><Results /></Only>} />
               <Route path="student/timetable" element={<Only role="STUDENT"><Timetable /></Only>} />
               <Route path="student/registration" element={<Only role="STUDENT"><Registration /></Only>} />
+              <Route path="student/notes" element={<Only role="STUDENT"><Notes /></Only>} />
+              <Route path="student/quizzes" element={<Only role="STUDENT"><Quizzes /></Only>} />
+              <Route path="student/quizzes/:id" element={<Only role="STUDENT"><QuizPlay /></Only>} />
               <Route path="admin/students" element={<Only role="ADMIN"><AdminStudents /></Only>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

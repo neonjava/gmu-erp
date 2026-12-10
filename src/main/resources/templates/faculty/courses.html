@@ -4,7 +4,11 @@
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 <main class="container">
-    <h1>My Courses</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <div><h1>My Courses</h1><div class="muted">Attendance, marks, notes and quizzes for the courses you teach</div></div>
+        <a class="btn" th:href="@{/resources(type=HALL)}">Book a seminar hall</a>
+    </div>
     <div th:if="${#lists.isEmpty(courses)}" class="muted">No courses assigned to you yet. Ask the admin to assign courses.</div>
     <div class="table-wrap" th:unless="${#lists.isEmpty(courses)}">
         <table>
@@ -17,6 +21,8 @@
                 <td class="toolbar">
                     <a class="btn small" th:href="@{/faculty/courses/{id}/attendance(id=${c.id})}">Attendance</a>
                     <a class="btn small" th:href="@{/faculty/courses/{id}/marks(id=${c.id})}">Marks</a>
+                    <a class="btn small" th:href="@{/faculty/courses/{id}/notes(id=${c.id})}">Notes</a>
+                    <a class="btn small" th:href="@{/faculty/courses/{id}/quizzes(id=${c.id})}">Quizzes</a>
                 </td>
             </tr>
         </table>

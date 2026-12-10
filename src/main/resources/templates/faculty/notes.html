@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Notes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <div>
+            <h1 th:text="'Notes · ' + ${course.code}"></h1>
+            <div class="muted" th:text="${course.name} + '. Students registered in this course can read these as PDFs.'"></div>
+        </div>
+        <a class="btn" th:href="@{/faculty/courses}">Back to courses</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" th:action="@{/faculty/courses/{id}/notes(id=${course.id})}">
+        <div class="form-grid">
+            <div><label for="title">Title (optional)</label><input id="title" name="title" maxlength="200" placeholder="e.g. Unit 1: Classes and objects"></div>
+            <div><label for="file">PDF file</label><input id="file" type="file" name="file" accept="application/pdf,.pdf" required></div>
+        </div>
+        <div class="muted small" th:text="'PDF only, up to ' + ${maxMb} + ' MB.'" style="margin-top:6px"></div>
+        <div class="form-actions"><button class="primary" type="submit">Upload notes</button></div>
+        <div class="flash error" id="too-big" role="alert" hidden th:text="'That file is larger than ' + ${maxMb} + ' MB'"></div>
+    </form>
+
+    <h2>Uploaded notes</h2>
+    <div th:if="${#lists.isEmpty(notes)}" class="muted">Nothing uploaded yet.</div>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(notes)}">
+        <table>
+            <tr><th>Title</th><th>File</th><th class="num">Size</th><th>Uploaded</th><th></th></tr>
+            <tr th:each="n : ${notes}">
+                <td th:text="${n.title}"></td>
+                <td th:text="${n.fileName}"></td>
+                <td class="num" th:text="${n.size >= 1048576} ? ${#numbers.formatDecimal(n.size / 1048576.0, 1, 1)} + ' MB' : (${n.size / 1024 + 1} + ' KB')"></td>
+                <td th:text="${#temporals.format(n.uploadedAt, 'dd MMM yyyy, HH:mm')}"></td>
+                <td class="toolbar">
+                    <a class="btn small" target="_blank" rel="noopener" th:href="@{/faculty/notes/{id}/file(id=${n.id})}">Open</a>
+                    <form class="inline" method="post" th:action="@{/faculty/notes/{id}/delete(id=${n.id})}" data-confirm="Delete these notes? Students will no longer see them.">
+                        <button class="link-btn" type="submit">delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+<script th:inline="javascript">
+    // Say so straight away instead of uploading a file the server will refuse.
+    document.getElementById('file').addEventListener('change', function () {
+        var big = this.files[0] && this.files[0].size > [[${maxMb}]] * 1024 * 1024;
+        document.getElementById('too-big').hidden = !big;
+        if (big) this.value = '';
+    });
+</script>
+</body>
+</html>

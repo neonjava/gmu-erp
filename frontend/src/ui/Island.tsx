@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, Bell, BookOpen, CalendarDays, CheckCircle2, Home, LogOut, Package, Sparkles, User, Users,
+import { BarChart3, Bell, BookOpen, CalendarDays, CheckCircle2, ClipboardList, FileText, Home, LogOut, Package, Sparkles, User, Users,
   type LucideIcon } from 'lucide-react';
 import { useAuth } from '../auth';
 import { ASSET } from '../api';
@@ -15,7 +15,7 @@ type Item = { href: string; label: string; icon: LucideIcon };
 const DATA: Record<string, string> = {
   '/': '/api/dashboard', '/notices': '/api/notices', '/student/attendance': '/api/student/attendance',
   '/student/results': '/api/student/results', '/student/timetable': '/api/student/timetable',
-  '/student/registration': '/api/student/registration', '/admin/students': '/api/admin/students',
+  '/student/registration': '/api/student/registration', '/student/notes': '/api/student/notes', '/student/quizzes': '/api/student/quizzes', '/admin/students': '/api/admin/students',
 };
 const warm = (href: string) => { if (DATA[href]) prefetch(DATA[href]); };
 
@@ -27,7 +27,9 @@ function itemsFor(role: string): Item[] {
     { href: '/student/attendance', label: 'Attendance', icon: CheckCircle2 },
     { href: '/student/timetable', label: 'Time table', icon: CalendarDays },
     { href: '/student/results', label: 'Results', icon: BarChart3 },
-    { href: '/student/registration', label: 'Registration', icon: BookOpen });
+    { href: '/student/registration', label: 'Registration', icon: BookOpen },
+    { href: '/student/notes', label: 'Notes', icon: FileText },
+    { href: '/student/quizzes', label: 'Quizzes', icon: ClipboardList });
   if (role === 'FACULTY') items.push(
     { href: '/faculty/courses', label: 'My courses', icon: BookOpen },
     { href: '/faculty/timetable', label: 'Time table', icon: CalendarDays });

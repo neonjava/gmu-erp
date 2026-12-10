@@ -363,3 +363,33 @@ i.holiday { background: var(--maroon); } i.exam { background: var(--gold); } i.a
 .figures a.sk-fig { pointer-events: none; }
 .figures a.sk-fig dd { width: 3.5rem; height: 2.1rem; border-radius: .5rem; background: rgba(160, 125, 100, .12); margin-bottom: .3rem; }
 .figures a.sk-fig dt { width: 5rem; height: .8rem; border-radius: .4rem; background: rgba(160, 125, 100, .1); }
+
+/* Notes reader and quiz screens */
+.reader { margin-bottom: 1.6rem; padding: 1rem 1.2rem 1rem; border-radius: 1.2rem; background: rgba(255, 255, 255, .6); border: 1px solid rgba(160, 125, 100, .2); }
+.reader header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.reader header small { display: block; color: var(--text-2); }
+.reader-actions { display: flex; gap: .5rem; }
+.reader iframe { width: 100%; height: min(75vh, 46rem); border: 1px solid rgba(160, 125, 100, .25); border-radius: .8rem; background: #fff; }
+.reader p { margin: .6rem 0 0; }
+tr.pick.on td { background: rgba(255, 255, 255, .55); }
+
+.quiz { max-width: 52rem; }
+.score { display: flex; align-items: baseline; gap: .3rem; flex-wrap: wrap; margin-bottom: 1.6rem; padding: 1.1rem 1.4rem; border-radius: 1.2rem;
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(160, 125, 100, .2); }
+.score b { font-size: 2.6rem; letter-spacing: -.04em; color: var(--maroon); line-height: 1; }
+.score span { font-size: 1.2rem; color: var(--text-2); }
+.score small { flex-basis: 100%; color: var(--text-2); }
+.q-section { margin-bottom: 2rem; }
+.q-section h2 { margin-bottom: .1rem; }
+.q { margin-top: .9rem; padding: .9rem 1.1rem; border-radius: 1rem; background: rgba(255, 255, 255, .5); border: 1px solid rgba(160, 125, 100, .18); }
+.q.right { border-color: var(--ok-line); }
+.q.wrong { border-color: var(--danger-line); }
+.q-text { font-weight: 600; margin-bottom: .55rem; }
+.q-no { color: var(--maroon); margin-right: .15rem; }
+.q-opts { display: grid; gap: .35rem; }
+.q-opt { display: flex; align-items: flex-start; gap: .6rem; padding: .35rem .5rem; border-radius: .6rem; cursor: pointer; font-weight: 400; }
+.q-opt:hover { background: rgba(255, 255, 255, .7); }
+.q-opt input { margin-top: .3rem; width: auto; }
+.q-input { width: 100%; max-width: 30rem; }
+.q-key { margin-top: .6rem; font-size: .92rem; }
+.q-opt { color: var(--text); }

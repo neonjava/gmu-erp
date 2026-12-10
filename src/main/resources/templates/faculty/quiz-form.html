@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('New quiz')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1 th:text="'New quiz · ' + ${course.code}"></h1>
+    <div class="muted" style="margin-bottom:18px">
+        20 questions, one mark each: 5 multiple choice, 5 fill in the blank, 5 match the following and 5 one-mark questions.
+        Students get one attempt and see their score straight away.
+    </div>
+    <div class="flash error" role="alert" th:if="${error}" th:text="${error}"></div>
+
+    <form method="post" th:action="@{/faculty/courses/{id}/quizzes(id=${course.id})}">
+        <div class="form-grid">
+            <div style="grid-column:1/-1"><label for="title">Quiz title</label>
+                <input id="title" name="title" required maxlength="200" th:value="${form.title}" placeholder="e.g. Unit 1 quiz"></div>
+        </div>
+
+        <h2>Multiple choice <span class="muted small">(5 questions)</span></h2>
+        <fieldset class="qgroup" th:each="i : ${#numbers.sequence(0, 4)}">
+            <legend th:text="'Question ' + ${i + 1}"></legend>
+            <div class="form-grid">
+                <div style="grid-column:1/-1"><label>Question</label><input name="mcqQ" maxlength="400" required th:value="${form.mcqQ[i]}"></div>
+                <div><label>Option A</label><input name="mcqA" maxlength="200" required th:value="${form.mcqA[i]}"></div>
+                <div><label>Option B</label><input name="mcqB" maxlength="200" required th:value="${form.mcqB[i]}"></div>
+                <div><label>Option C</label><input name="mcqC" maxlength="200" required th:value="${form.mcqC[i]}"></div>
+                <div><label>Option D</label><input name="mcqD" maxlength="200" required th:value="${form.mcqD[i]}"></div>
+                <div><label>Correct option</label>
+                    <select name="mcqCorrect">
+                        <option th:each="l : ${#strings.arraySplit('A,B,C,D', ',')}" th:value="${l}" th:text="${l}" th:selected="${l == form.mcqCorrect[i]}"></option>
+                    </select></div>
+            </div>
+        </fieldset>
+
+        <h2>Fill in the blank <span class="muted small">(5 questions)</span></h2>
+        <div class="muted small">Write the sentence with ____ where the blank goes. For more than one accepted answer, separate them with |, like cat|cats.</div>
+        <fieldset class="qgroup" th:each="i : ${#numbers.sequence(0, 4)}">
+            <legend th:text="'Question ' + ${i + 1}"></legend>
+            <div class="form-grid">
+                <div style="grid-column:1/-1"><label>Sentence</label><input name="fillQ" maxlength="400" required th:value="${form.fillQ[i]}" placeholder="A ____ is a blueprint for objects."></div>
+                <div><label>Answer</label><input name="fillA" maxlength="200" required th:value="${form.fillA[i]}"></div>
+            </div>
+        </fieldset>
+
+        <h2>Match the following <span class="muted small">(5 pairs, one mark each)</span></h2>
+        <div class="muted small">Students see the left items in order and pick the matching right item from a list. Right items must all be different.</div>
+        <fieldset class="qgroup" th:each="i : ${#numbers.sequence(0, 4)}">
+            <legend th:text="'Pair ' + ${i + 1}"></legend>
+            <div class="form-grid">
+                <div><label>Left item</label><input name="matchLeft" maxlength="200" required th:value="${form.matchLeft[i]}"></div>
+                <div><label>Matches with</label><input name="matchRight" maxlength="200" required th:value="${form.matchRight[i]}"></div>
+            </div>
+        </fieldset>
+
+        <h2>One-mark questions <span class="muted small">(5 questions)</span></h2>
+        <div class="muted small">Short answers. They are marked by comparing the answer with yours, ignoring capitals and extra spaces. Use | to accept more than one answer.</div>
+        <fieldset class="qgroup" th:each="i : ${#numbers.sequence(0, 4)}">
+            <legend th:text="'Question ' + ${i + 1}"></legend>
+            <div class="form-grid">
+                <div style="grid-column:1/-1"><label>Question</label><input name="shortQ" maxlength="400" required th:value="${form.shortQ[i]}"></div>
+                <div><label>Answer</label><input name="shortA" maxlength="200" required th:value="${form.shortA[i]}"></div>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button class="primary" type="submit">Create quiz</button>
+            <a class="btn" th:href="@{/faculty/courses/{id}/quizzes(id=${course.id})}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

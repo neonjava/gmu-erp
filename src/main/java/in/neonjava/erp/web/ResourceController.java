@@ -2,6 +2,7 @@ package in.neonjava.erp.web;
 
 import in.neonjava.erp.model.AppUser;
 import in.neonjava.erp.model.CampusResource;
+import in.neonjava.erp.model.ResourceType;
 import in.neonjava.erp.security.CurrentUserService;
 import in.neonjava.erp.service.BookingService;
 import in.neonjava.erp.service.TimetableService;
@@ -29,9 +30,10 @@ public class ResourceController {
     }
 
     @GetMapping
-    public String list(Model model) {
+    public String list(@RequestParam(required = false) ResourceType type, Model model) {
         AppUser me = currentUser.get();
-        model.addAttribute("resources", booking.listFor(me));
+        model.addAttribute("resources", booking.listFor(me).stream().filter(r -> type == null || r.getType() == type).toList());
+        model.addAttribute("type", type);
         model.addAttribute("bookings", booking.upcomingFor(me));
         model.addAttribute("today", LocalDate.now());
         return "resources/list";

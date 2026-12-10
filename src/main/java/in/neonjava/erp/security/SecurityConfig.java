@@ -42,6 +42,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
+            // Notes open in a frame inside our own pages; nothing else may frame them.
+            .headers(h -> h.frameOptions(f -> f.sameOrigin()))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/login", "/app", "/app/**", "/css/**", "/js/**", "/img/**", "/error").permitAll()
                 .requestMatchers("/api/me").permitAll()
