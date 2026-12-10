@@ -34,6 +34,7 @@ public class DemoDataSeeder implements SmartInitializingSingleton {
     private final EventRegistrationRepository eventRegs;
     private final CampusResourceRepository resources;
     private final BookingRepository bookings;
+    private final QuizService quizService;
     private final AccountService accounts;
     private final TimetableService timetable;
     private final PasswordEncoder encoder;
@@ -44,7 +45,7 @@ public class DemoDataSeeder implements SmartInitializingSingleton {
                           MarkRepository marks, NoticeRepository notices, AccountService accounts,
                           TimetableService timetable, PasswordEncoder encoder,
                           EventRepository events, EventRegistrationRepository eventRegs,
-                          CampusResourceRepository resources, BookingRepository bookings) {
+                          CampusResourceRepository resources, BookingRepository bookings, QuizService quizService) {
         this.enabled = enabled;
         this.users = users;
         this.departments = departments;
@@ -60,6 +61,7 @@ public class DemoDataSeeder implements SmartInitializingSingleton {
         this.eventRegs = eventRegs;
         this.resources = resources;
         this.bookings = bookings;
+        this.quizService = quizService;
     }
 
     @Override
@@ -149,6 +151,7 @@ public class DemoDataSeeder implements SmartInitializingSingleton {
         notices.save(dated(new Notice("Fee payment reminder",
                 "Last date for odd-semester fee payment without fine is the 30th of this month."), 6));
 
+        seedQuiz(sem3.get(0));
         seedEvents(sts);
         seedResources();
         seedLoginStatus();
@@ -170,6 +173,40 @@ public class DemoDataSeeder implements SmartInitializingSingleton {
             }
             users.save(u);
         }
+    }
+
+    /** One ready quiz so the student Quizzes tab has something to open. */
+    private void seedQuiz(Course c) {
+        QuizForm f = new QuizForm();
+        f.setTitle("Java basics, quick check");
+        String[][] mcq = {
+                {"Which keyword creates a new object?", "make", "new", "create", "alloc", "B"},
+                {"Which keyword stops a class from being extended?", "static", "abstract", "final", "private", "C"},
+                {"What is the entry point of a Java program?", "start()", "run()", "init()", "main()", "D"},
+                {"Which collection keeps elements in insertion order and allows duplicates?", "ArrayList", "HashSet", "TreeSet", "HashMap", "A"},
+                {"Which access level lets a subclass in another package use a member?", "private", "default", "protected", "none of these", "C"}};
+        String[][] fill = {
+                {"A ____ is a blueprint for creating objects.", "class"},
+                {"The ____ keyword refers to the current object.", "this"},
+                {"Hiding data behind methods is called ____.", "encapsulation"},
+                {"A class that cannot be instantiated is called ____.", "abstract|an abstract class|abstract class"},
+                {"The JVM frees unused objects through ____ collection.", "garbage"}};
+        String[][] match = {
+                {"Inheritance", "Reusing a parent class"}, {"Polymorphism", "Many forms of one method"},
+                {"Interface", "A contract of methods"}, {"Constructor", "Runs when an object is created"},
+                {"Exception", "An error handled at run time"}};
+        String[][] shortQ = {
+                {"What does JVM stand for?", "Java Virtual Machine"}, {"Which keyword is used to inherit a class?", "extends"},
+                {"Name the parent class of every Java class.", "Object"}, {"Which block always runs after try?", "finally"},
+                {"Which keyword is used to implement an interface?", "implements"}};
+        for (int i = 0; i < 5; i++) {
+            f.getMcqQ().set(i, mcq[i][0]); f.getMcqA().set(i, mcq[i][1]); f.getMcqB().set(i, mcq[i][2]);
+            f.getMcqC().set(i, mcq[i][3]); f.getMcqD().set(i, mcq[i][4]); f.getMcqCorrect().set(i, mcq[i][5]);
+            f.getFillQ().set(i, fill[i][0]); f.getFillA().set(i, fill[i][1]);
+            f.getMatchLeft().set(i, match[i][0]); f.getMatchRight().set(i, match[i][1]);
+            f.getShortQ().set(i, shortQ[i][0]); f.getShortA().set(i, shortQ[i][1]);
+        }
+        quizService.create(c, f);
     }
 
     private Faculty faculty(String empId, String name, String designation, Department d) {

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quiz')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <div>
+            <h1 th:text="${quiz.title}"></h1>
+            <div class="muted" th:text="${course.code} + ' · ' + ${course.name} + ' · ' + ${#lists.size(attempts)} + ' of ' + ${enrolled} + ' students have taken it'"></div>
+        </div>
+        <div class="toolbar">
+            <a class="btn" th:href="@{/faculty/courses/{id}/quizzes(id=${course.id})}">All quizzes</a>
+            <form class="inline" method="post" th:action="@{/faculty/quizzes/{id}/delete(id=${quiz.id})}" data-confirm="Delete this quiz and all its scores?">
+                <button class="danger" type="submit">Delete quiz</button>
+            </form>
+        </div>
+    </div>
+
+    <h2>Scores</h2>
+    <div th:if="${#lists.isEmpty(attempts)}" class="muted">Nobody has taken it yet.</div>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(attempts)}">
+        <table>
+            <tr><th>USN</th><th>Name</th><th class="num">Score</th><th>Taken</th></tr>
+            <tr th:each="a : ${attempts}">
+                <td th:text="${a.student.usn}"></td>
+                <td th:text="${a.student.name}"></td>
+                <td class="num" th:text="${a.score} + ' / ' + ${total}"></td>
+                <td th:text="${#temporals.format(a.takenAt, 'dd MMM, HH:mm')}"></td>
+            </tr>
+        </table>
+    </div>
+
+    <h2>Answer key</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th class="num">#</th><th>Type</th><th>Question</th><th>Answer</th></tr>
+            <tr th:each="q : ${questions}">
+                <td class="num" th:text="${q.position}"></td>
+                <td th:text="${q.type.label}"></td>
+                <td>
+                    <span th:text="${q.prompt}"></span>
+                    <div class="muted small" th:if="${q.type.name() == 'MCQ'}" th:each="o, s : ${#strings.listSplit(q.options, '\n')}" th:text="${#strings.substring('ABCD', s.index, s.index + 1)} + '. ' + ${o}"></div>
+                </td>
+                <td th:text="${q.answer}"></td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

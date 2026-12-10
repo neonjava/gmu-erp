@@ -6,7 +6,6 @@ import { AuthProvider, useAuth } from './auth';
 import { FeedbackProvider } from './ui/feedback';
 import Island from './ui/Island';
 import { BriefProvider } from './ui/SubjectBrief';
-import Leaves, { leavesWanted } from './ui/Leaves';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
@@ -14,7 +13,8 @@ import FirstPassword from './pages/FirstPassword';
 import Notices from './pages/Notices';
 import AdminStudents from './pages/AdminStudents';
 import { Attendance, Registration, Results, Timetable } from './pages/Student';
-import { DEMO } from './api';
+import { Notes, QuizPlay, Quizzes } from './pages/Learning';
+import { ASSET, DEMO } from './api';
 import './app.css';
 
 const Router = DEMO ? HashRouter : BrowserRouter;   // the static preview can't rewrite deep links, so it uses #/ routes
@@ -34,7 +34,7 @@ function Page() {
   );
 }
 
-/** Signed-in frame: the island on top, the page below. Leaves fall on the dashboard (toggle in the island). */
+/** Signed-in frame: the island on top, the page below. */
 function Shell() {
   const { me } = useAuth();
   if (me === undefined) return <div className="loading" aria-busy="true" />;
@@ -43,7 +43,6 @@ function Shell() {
 
   return (
     <BriefProvider>
-      {leavesWanted() && <Leaves />}
       <Island />
       <Page />
     </BriefProvider>
@@ -54,6 +53,11 @@ function Only({ role, children }: { role: string; children: JSX.Element }) {
   const { me } = useAuth();
   return me?.role === role ? children : <Navigate to="/" replace />;
 }
+
+// Falling leaves: one script shared with the server-rendered pages, loaded once for the whole app.
+const leaves = document.createElement('script');
+leaves.src = ASSET + 'js/leaves.js';
+document.body.appendChild(leaves);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -70,6 +74,9 @@ createRoot(document.getElementById('root')!).render(
               <Route path="student/results" element={<Only role="STUDENT"><Results /></Only>} />
               <Route path="student/timetable" element={<Only role="STUDENT"><Timetable /></Only>} />
               <Route path="student/registration" element={<Only role="STUDENT"><Registration /></Only>} />
+              <Route path="student/notes" element={<Only role="STUDENT"><Notes /></Only>} />
+              <Route path="student/quizzes" element={<Only role="STUDENT"><Quizzes /></Only>} />
+              <Route path="student/quizzes/:id" element={<Only role="STUDENT"><QuizPlay /></Only>} />
               <Route path="admin/students" element={<Only role="ADMIN"><AdminStudents /></Only>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

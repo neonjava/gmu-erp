@@ -17,6 +17,12 @@
         Students can book labs and equipment (up to 2 upcoming bookings). Rooms and halls are booked by faculty.
     </div>
 
+    <div class="toolbar" style="margin-bottom:14px">
+        <a class="btn small" th:classappend="${type == null} ? 'primary'" th:href="@{/resources}">All</a>
+        <a class="btn small" th:classappend="${type != null and type.name() == 'HALL'} ? 'primary'" th:href="@{/resources(type=HALL)}">Seminar halls</a>
+    </div>
+    <div class="muted" th:if="${#lists.isEmpty(resources)}">Nothing to show here.</div>
+
     <div class="cards">
         <a class="card" th:each="r : ${resources}" th:href="@{/resources/{id}(id=${r.id})}">
             <div class="card-body">

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quizzes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-head">
+        <div>
+            <h1 th:text="'Quizzes · ' + ${course.code}"></h1>
+            <div class="muted" th:text="${course.name} + '. Each quiz has 20 questions of one mark each.'"></div>
+        </div>
+        <div class="toolbar">
+            <a class="btn" th:href="@{/faculty/courses}">Back to courses</a>
+            <a class="btn primary" th:href="@{/faculty/courses/{id}/quizzes/new(id=${course.id})}">New quiz</a>
+        </div>
+    </div>
+    <div th:if="${#lists.isEmpty(quizzes)}" class="muted">No quizzes yet. Create one and registered students can take it straight away.</div>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(quizzes)}">
+        <table>
+            <tr><th>Quiz</th><th>Created</th><th class="num">Taken by</th><th></th></tr>
+            <tr th:each="q : ${quizzes}">
+                <td><a th:href="@{/faculty/quizzes/{id}(id=${q.id})}" th:text="${q.title}"></a></td>
+                <td th:text="${#temporals.format(q.createdAt, 'dd MMM yyyy')}"></td>
+                <td class="num" th:text="${taken[q.id]}"></td>
+                <td class="toolbar"><a class="btn small" th:href="@{/faculty/quizzes/{id}(id=${q.id})}">Scores and key</a></td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

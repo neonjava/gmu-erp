@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart3, BookOpen, Bell, Building2, CalendarDays, CheckCircle2, ChevronRight, Newspaper, Package, Search, Sparkles,
+import { BarChart3, BookOpen, Bell, Building2, CalendarDays, CheckCircle2, ChevronRight, ClipboardList, FileText, Newspaper, Package, Search, Sparkles,
   User, Users, type LucideIcon } from 'lucide-react';
 import type { Dashboard as Data } from '../api';
 import { useAuth } from '../auth';
@@ -16,13 +16,18 @@ function groupsFor(role: string, d: Data): Group[] {
     { label: 'Attendance', note: 'Course-wise percentage', href: '/student/attendance', icon: CheckCircle2 },
     { label: 'Time table', note: 'Your week at a glance', href: '/student/timetable', icon: CalendarDays },
     { label: 'Results', note: 'CIE, SEE and SGPA', href: '/student/results', icon: BarChart3 },
-    { label: 'Course registration', note: 'Register or drop courses', href: '/student/registration', icon: BookOpen }] });
+    { label: 'Course registration', note: 'Register or drop courses', href: '/student/registration', icon: BookOpen },
+    { label: 'Notes', note: 'PDFs from your faculty', href: '/student/notes', icon: FileText },
+    { label: 'Quizzes', note: '20 questions, one attempt', href: '/student/quizzes', icon: ClipboardList }] });
   if (role === 'FACULTY') g.push({ title: 'Teaching', items: [
     { label: 'My courses', note: 'Students, attendance, marks', href: '/faculty/courses', icon: BookOpen },
     { label: 'My time table', note: 'Your weekly classes', href: '/faculty/timetable', icon: CalendarDays },
     ...(d.myCourses ?? []).flatMap(c => [
       { label: `Attendance, ${c.code}`, note: c.name, href: `/faculty/courses/${c.id}/attendance`, icon: CheckCircle2 },
-      { label: `Marks, ${c.code}`, note: c.name, href: `/faculty/courses/${c.id}/marks`, icon: BarChart3 }])] });
+      { label: `Marks, ${c.code}`, note: c.name, href: `/faculty/courses/${c.id}/marks`, icon: BarChart3 },
+      { label: `Notes, ${c.code}`, note: 'Upload PDFs for students', href: `/faculty/courses/${c.id}/notes`, icon: FileText },
+      { label: `Quizzes, ${c.code}`, note: 'Create and see scores', href: `/faculty/courses/${c.id}/quizzes`, icon: ClipboardList }]),
+    { label: 'Book a seminar hall', note: 'Pick a hall, day and period', href: '/resources?type=HALL', icon: Building2 }] });
   if (role === 'ADMIN') g.push({ title: 'Manage', items: [
     { label: 'Students', note: 'Accounts and sign-in', href: '/admin/students', icon: Users },
     { label: 'Faculty', note: 'Add, search, edit', href: '/admin/faculty', icon: User },

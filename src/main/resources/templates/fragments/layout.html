@@ -8,6 +8,7 @@
     <title th:text="${title} + ' · GMU ERP'">GMU ERP</title>
     <link rel="stylesheet" th:href="@{/css/app.css}">
     <script th:src="@{/js/app.js}" defer></script>
+    <script th:src="@{/js/leaves.js}" defer></script>
 </head>
 
 <body>
@@ -25,7 +26,6 @@
         <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M15.5 5a3.5 3.5 0 0 1 0 7M17.5 14.2A6.2 6.2 0 0 1 21.2 20"/></symbol>
         <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
         <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 21h4"/></symbol>
-        <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c-.5 10-5.5 15-14 15z"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
         <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/></symbol>
     </svg>
 
@@ -59,7 +59,6 @@
     <div class="clock" aria-hidden="true"><i class="ring"></i><span class="clock-date"></span><b class="clock-time"></b></div>
 
     <div class="who" th:if="${me != null}">
-        <button class="icon-btn leaf-btn" type="button" data-leaf-toggle title="Falling leaves on or off" aria-label="Falling leaves" aria-pressed="true" hidden><svg class="ic"><use href="#i-leaf"/></svg></button>
         <a class="avatar" th:href="@{/profile}" th:title="${me.displayName} + ' (profile)'"
            th:text="${#strings.substring(me.displayName, 0, 1)}">H</a>
         <form th:action="@{/logout}" method="post">

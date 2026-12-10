@@ -25,13 +25,14 @@ public class AccountService {
     private final MarkRepository marks;
     private final EventRegistrationRepository eventRegistrations;
     private final BookingRepository bookings;
+    private final QuizAttemptRepository quizAttempts;
     private final PasswordEncoder encoder;
 
     public AccountService(StudentRepository students, FacultyRepository faculty, CourseRepository courses,
                           UserRepository users, RegistrationRepository registrations,
                           AttendanceRepository attendance, MarkRepository marks,
                           EventRegistrationRepository eventRegistrations, BookingRepository bookings,
-                          PasswordEncoder encoder) {
+                          QuizAttemptRepository quizAttempts, PasswordEncoder encoder) {
         this.students = students;
         this.faculty = faculty;
         this.courses = courses;
@@ -41,6 +42,7 @@ public class AccountService {
         this.marks = marks;
         this.eventRegistrations = eventRegistrations;
         this.bookings = bookings;
+        this.quizAttempts = quizAttempts;
         this.encoder = encoder;
     }
 
@@ -84,6 +86,7 @@ public class AccountService {
         attendance.deleteByStudent(s);
         marks.deleteByStudent(s);
         registrations.deleteByStudent(s);
+        quizAttempts.deleteByStudent(s);
         students.delete(s);
     }
 
